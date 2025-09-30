@@ -1,0 +1,88 @@
+:root {
+  --ds-color-button-primary-default: #d43100;
+  --ds-color-button-primary-hover: #ed3700;
+  --ds-color-button-primary-selected: #871f00;
+  --ds-color-button-secondary-default: transparent;
+  --ds-color-button-secondary-hover: #541300;
+  --ds-color-button-secondary-selected: #3b0e00;
+  --ds-color-surface: #ffffff;
+  --ds-color-text-on-primary: #ffffff;
+  --ds-color-text-on-secondary: #d43100;
+  --ds-color-border-primary: #d43100;
+  --ds-font-family: "Inter", sans-serif;
+  --ds-font-size-base: 16px;
+  --ds-font-weight-semibold: 600;
+  --ds-button-padding-y: 12px;
+  --ds-button-padding-x: 24px;
+  --ds-button-radius: 9999px;
+  --ds-button-gap: 8px;
+}
+
+.ds-button {
+  align-items: center;
+  border-radius: var(--ds-button-radius);
+  border: 1px solid transparent;
+  cursor: pointer;
+  display: inline-flex;
+  font-family: var(--ds-font-family);
+  font-size: var(--ds-font-size-base);
+  font-weight: var(--ds-font-weight-semibold);
+  gap: var(--ds-button-gap);
+  justify-content: center;
+  line-height: 1.2;
+  min-height: 44px;
+  padding: var(--ds-button-padding-y) var(--ds-button-padding-x);
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, box-shadow 150ms ease;
+  user-select: none;
+  text-decoration: none;
+}
+
+.ds-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.ds-button--primary {
+  background-color: var(--ds-color-button-primary-default);
+  border-color: var(--ds-color-button-primary-default);
+  color: var(--ds-color-text-on-primary);
+}
+
+.ds-button--primary.ds-button--hover,
+.ds-button--primary:hover:not(:disabled) {
+  background-color: var(--ds-color-button-primary-hover);
+  border-color: var(--ds-color-button-primary-hover);
+}
+
+.ds-button--primary.ds-button--selected,
+.ds-button--primary:active:not(:disabled),
+.ds-button--primary[aria-pressed="true"] {
+  background-color: var(--ds-color-button-primary-selected);
+  border-color: var(--ds-color-button-primary-selected);
+}
+
+.ds-button--secondary {
+  background-color: var(--ds-color-button-secondary-default);
+  border-color: var(--ds-color-border-primary);
+  color: var(--ds-color-text-on-secondary);
+}
+
+.ds-button--secondary.ds-button--hover,
+.ds-button--secondary:hover:not(:disabled) {
+  background-color: var(--ds-color-button-secondary-hover);
+  border-color: var(--ds-color-border-primary);
+  color: var(--ds-color-text-on-primary);
+}
+
+.ds-button--secondary.ds-button--selected,
+.ds-button--secondary:active:not(:disabled),
+.ds-button--secondary[aria-pressed="true"] {
+  background-color: var(--ds-color-button-secondary-selected);
+  border-color: var(--ds-color-border-primary);
+  color: var(--ds-color-text-on-primary);
+}
+
+.ds-button:focus-visible {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ds-color-border-primary) 40%, transparent);
+  outline: none;
+}
